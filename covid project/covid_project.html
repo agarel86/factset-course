@@ -289,7 +289,7 @@ table.illus{width:auto;margin:.5rem 0 .6rem;background:#fff;border-collapse:coll
     <div class="try"><h4>Your turn</h4><dl>
       <dt>Where to look</dt><dd>Excel, <b>FactSet 365 › Insert Formula</b>: search <i>constituents</i>, then <i>company name</i> and <i>sector</i>.</dd>
       <dt>Pay attention to</dt><dd><ul><li>The list comes from one formula on the index identifier: no download from the platform.</li><li>Ask for the members on the first day of the window, not today's members. Today's list misses the firms that left the index or were delisted after 2020, and it includes firms that joined later; a study of 2020 built on it would look only at the survivors.</li></ul></dd>
-      <dt>Expected result</dt><dd>Close to three hundred firms spill down, each with a name and a sector. That is more than in today's index, because many firms have left it since 2020.</dd>
+      <dt>Expected result</dt><dd>Close to three hundred firms spill down, each with a name and a sector.</dd>
     </dl></div>
     <details class="hint"><summary>Hint</summary><p>The item <b>Benchmark Constituents</b> (<code>FG_CONSTITUENTS</code>) reads the index in the identifier cell; the CAC All-Tradable is <code>CACT-ENX</code>. Without an argument it returns today's members. With a date in brackets, <code>FG_CONSTITUENTS(02/20/2020)</code>, it returns the members on that date.</p></details>
     <details class="sol"><summary>Solution</summary>
@@ -440,7 +440,6 @@ E6: =T.DIST.2T(ABS(D6),INDEX($J$5:$N$9,4,2))   p-value</pre><h4>How a regression
 <li><b>H4, profitable firms fell less:</b> Profitability +15.42 (p < 0.001). The sign is the expected one and the effect is significant at 1%, so H4 is supported: 10 more points of EBITDA over assets go with a return about 1.5 points better.</li>
 <li><b>H5, better ESG rating, better return:</b> ESG +1.37 (p = 0.501) in specification 4. The effect is not significant, so H5 is not supported.</li>
 </ul>
-<p><b>Why the date of the list matters.</b> With today's members of the index instead of the members of February 2020, leverage and profitability were not significant and the cash coefficient was significantly negative. The firms that have left the index since 2020 are a large part of the sample, and they are smaller and more often loss-making than the others. Leaving them out removes precisely the firms where leverage and profitability made a difference, and changes the conclusions on H3 and H4.</p>
     </details>
     <label class="done-toggle"><input type="checkbox" id="done-8"> I have completed step 8</label>
   </article>
@@ -461,7 +460,6 @@ E6: =T.DIST.2T(ABS(D6),INDEX($J$5:$N$9,4,2))   p-value</pre><h4>How a regression
 <li><b>Financial constraints: H3a is supported, H3b is not.</b> Holding profitability, size and industry constant, the more indebted firms lost more (significant at 5%), as expected when revenue stops and debt must still be served. Cash has the sign opposite to H3b but is not significant: the firms with the most cash are mostly loss-making biotech firms, and their cash says more about their business model than about their resilience.</li>
 <li><b>Profitability: H4 is supported, although the t-test did not show it.</b> The two tools answer different questions. The t-test compares the more and the less profitable halves of the sample as they are, and finds a small difference that is not significant. The regression finds a strong effect for two reasons. First, it uses the actual values: the less profitable half is mostly made of profitable firms, and the loss-making firms, which lost about 41% against 37% for the others, are diluted among them. Second, it holds industry constant: about half of the defensive firms are loss-making biotech or medtech firms, and the good performance of the defensive group as a whole hides their losses in a simple comparison. Once the Defensive dummy captures the industry bonus, the effect of profitability appears clearly.</li>
 <li><b>ESG: H5 is not supported.</b> The ESG rating has no effect on the firms it covers, neither in the t-test nor in specification 4.</li>
-<li><b>The date of the list changes the conclusions.</b> With today's members of the index, leverage and profitability were not significant. The firms that have left the index since 2020 are smaller and more often loss-making; dropping them biases the sample towards survivors and hides the role of financial health in the crash.</li>
 <li><b>Fit.</b> The R² stays low, about 0.11 in specification 3. Most of the crash was common to all firms: all firms but three fell, and the median firm lost about 39%. The characteristics in the model explain only a small part of the differences between firms; the rest comes from factors that the model does not capture.</li>
 <li><b>Limits.</b> Several limits call for caution when reading these results.
 <ul>
